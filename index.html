@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101a2d" />
+  <title>Studywell — SAT & ACT Prep</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #101a2d;
+      --navy-2: #182640;
+      --blue: #456de2;
+      --blue-light: #edf2ff;
+      --ink: #1b2535;
+      --muted: #647087;
+      --line: #e5e9f0;
+      --paper: #ffffff;
+      --canvas: #f5f7fb;
+      --mint: #e6f5ee;
+      --mint-ink: #26744f;
+      --gold: #fff3d9;
+      --gold-ink: #916010;
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(27, 44, 75, .07);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--blue); }
+    .app { min-height: 100vh; display: grid; grid-template-columns: 248px 1fr; }
+
+    aside {
+      background: var(--navy);
+      color: #fff;
+      padding: 27px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    .brand { display: flex; gap: 11px; align-items: center; padding: 0 10px; }
+    .brand-mark {
+      display: grid; place-items: center; width: 36px; height: 36px;
+      border-radius: 12px; background: #dce6ff; color: var(--navy);
+      font-weight: 850; font-size: 19px;
+    }
+    .brand-name { font-size: 17px; font-weight: 750; letter-spacing: -.3px; }
+    .brand-tag { color: #aebbd2; font-size: 11px; margin-top: 1px; }
+    .nav-label {
+      color: #8f9db5; text-transform: uppercase; letter-spacing: 1.2px;
+      font-size: 10px; font-weight: 750; padding: 0 12px; margin: 0 0 8px;
+    }
+    nav { display: grid; gap: 5px; }
+    .nav-btn {
+      background: transparent; color: #d0d8e6; border: 0; border-radius: 11px;
+      padding: 10px 12px; text-align: left; display: flex; gap: 11px; align-items: center;
+      transition: .15s ease;
+    }
+    .nav-btn:hover, .nav-btn.active { background: #253653; color: #fff; }
+    .nav-icon { width: 19px; text-align: center; opacity: .9; }
+    .side-note {
+      margin-top: auto; padding: 15px; border: 1px solid #33425c;
+      background: #17243b; border-radius: 14px; color: #d9e1ef;
+      font-size: 12px;
+    }
+    .side-note strong { display: block; color: #fff; margin-bottom: 5px; }
+
+    main { min-width: 0; }
+    .topbar {
+      height: 74px; padding: 0 clamp(20px, 5vw, 58px); display: flex;
+      align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.82);
+    }
+    .crumb { color: var(--muted); font-size: 13px; }
+    .top-pill {
+      background: #eef2fa; color: #34425b; padding: 7px 12px;
+      border-radius: 999px; font-size: 12px; font-weight: 650;
+    }
+    .content { max-width: 1160px; margin: 0 auto; padding: 38px clamp(20px, 5vw, 58px) 70px; }
+    .page { display: none; animation: appear .2s ease; }
+    .page.active { display: block; }
+    @keyframes appear { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .eyebrow { color: var(--blue); text-transform: uppercase; font-weight: 800; font-size: 11px; letter-spacing: 1.3px; }
+    h1 { margin: 8px 0 10px; font-size: clamp(30px, 4vw, 43px); letter-spacing: -1.7px; line-height: 1.12; }
+    h2 { font-size: 21px; letter-spacing: -.5px; margin: 0 0 8px; }
+    h3 { font-size: 16px; margin: 0 0 7px; }
+    p { margin: 0 0 12px; }
+    .lead { max-width: 690px; color: var(--muted); font-size: 16px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 30px 0 14px; }
+    .section-heading p { color: var(--muted); font-size: 13px; margin: 0; }
+    .grid { display: grid; gap: 16px; }
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 21px; box-shadow: var(--shadow);
+    }
+    .card p, .card li { color: var(--muted); }
+    .card p:last-child { margin-bottom: 0; }
+    .hero {
+      background: var(--navy); color: #fff; border-radius: 24px; padding: clamp(24px, 5vw, 42px);
+      display: grid; grid-template-columns: 1.5fr .8fr; gap: 25px; align-items: center;
+      overflow: hidden; position: relative; box-shadow: var(--shadow);
+    }
+    .hero:after {
+      content: ""; position: absolute; width: 280px; height: 280px; border-radius: 50%;
+      right: -55px; top: -110px; background: radial-gradient(circle, #344f88 0, #263a63 52%, transparent 72%);
+      opacity: .65; pointer-events: none;
+    }
+    .hero > * { position: relative; z-index: 1; }
+    .hero .eyebrow { color: #b7c9ff; }
+    .hero h1 { max-width: 590px; }
+    .hero p { color: #c5cede; max-width: 620px; }
+    .hero-side { border-left: 1px solid #3c4b65; padding-left: 24px; }
+    .hero-side .big { font-size: 31px; font-weight: 800; letter-spacing: -1px; color: #fff; }
+    .hero-side small { color: #b8c5d9; display: block; margin-top: 3px; }
+    .hero-side .big + small { margin-bottom: 20px; }
+    .btn {
+      border: 0; border-radius: 11px; padding: 10px 15px; font-weight: 700;
+      color: white; background: var(--blue); transition: .15s ease;
+    }
+    .btn:hover { filter: brightness(.94); transform: translateY(-1px); }
+    .btn.secondary { background: var(--blue-light); color: #29499f; }
+    .btn.outline { background: white; color: var(--ink); border: 1px solid var(--line); }
+    .btn.small { padding: 7px 10px; font-size: 12px; }
+    .quick-card { display: flex; flex-direction: column; min-height: 165px; }
+    .quick-card .card-icon { font-size: 22px; margin-bottom: 13px; }
+    .quick-card .text-link { margin-top: auto; padding-top: 12px; font-size: 13px; font-weight: 750; }
+    .badge {
+      display: inline-flex; background: var(--blue-light); color: #3754a1;
+      border-radius: 99px; padding: 4px 9px; font-size: 11px; font-weight: 750;
+    }
+    .badge.mint { background: var(--mint); color: var(--mint-ink); }
+    .badge.gold { background: var(--gold); color: var(--gold-ink); }
+    .callout {
+      border-radius: 13px; background: #f0f4ff; border: 1px solid #dfe7ff;
+      padding: 14px 16px; color: #43516c; font-size: 13px;
+    }
+    .callout strong { color: #24395f; }
+    .list-clean { padding-left: 19px; margin: 10px 0 0; }
+    .list-clean li { margin: 6px 0; }
+    .mode-card { min-height: 190px; }
+    .mode-card .mode-icon { font-size: 24px; margin-bottom: 12px; }
+    .mode-card p { font-size: 13px; }
+    .mode-tag { margin-top: 12px; }
+
+    .flashcard {
+      background: linear-gradient(140deg, #182640, #253b65); color: white; min-height: 260px;
+      border-radius: 22px; display: grid; place-items: center; padding: 30px;
+      text-align: center; cursor: pointer; box-shadow: var(--shadow); user-select: none;
+    }
+    .flashcard:hover { transform: translateY(-2px); }
+    .flashcard .term { font-size: clamp(27px, 5vw, 42px); font-weight: 800; letter-spacing: -.8px; }
+    .flashcard .definition { font-size: 18px; max-width: 550px; color: #e2e8f4; }
+    .flashcard .hint { margin-top: 19px; font-size: 12px; color: #b5c3dd; }
+    .flash-controls { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+    .flash-controls .spacer { flex: 1; }
+    .counter { color: var(--muted); font-size: 13px; min-width: 75px; text-align: center; }
+    .progress-track { height: 7px; background: #e8ecf3; border-radius: 99px; overflow: hidden; margin-top: 13px; }
+    .progress-fill { height: 100%; background: var(--blue); width: 0; transition: width .2s ease; }
+    .game-panel { text-align: center; }
+    .game-prompt { font-size: 24px; font-weight: 750; letter-spacing: -.4px; margin: 18px auto; max-width: 680px; }
+    .answer-box {
+      display: none; text-align: left; background: #f5f7fb; border-radius: 12px;
+      padding: 16px; margin: 14px 0; color: #49566c;
+    }
+    .answer-box.visible { display: block; }
+    .timer { font-size: 13px; font-weight: 750; color: var(--blue); }
+    .activity-output { min-height: 64px; display: flex; align-items: center; }
+    .activity-output p { margin: 0; color: #46536b; }
+    .form-row { display: grid; grid-template-columns: 1.5fr 1fr 1fr auto; gap: 9px; margin: 14px 0; }
+    input, select {
+      border: 1px solid #dfe4ec; border-radius: 10px; padding: 10px 11px;
+      color: var(--ink); background: white; min-width: 0;
+    }
+    input:focus, select:focus, button:focus-visible {
+      outline: 3px solid rgba(69,109,226,.23); outline-offset: 2px;
+    }
+    .session-list { display: grid; gap: 8px; margin-top: 14px; }
+    .session {
+      border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .session small { color: var(--muted); display: block; }
+    .session.done .session-title { text-decoration: line-through; color: #8a94a5; }
+    .empty { color: var(--muted); font-size: 13px; padding: 13px 0; }
+    .muted { color: var(--muted); }
+    .footer-note { color: var(--muted); font-size: 12px; margin-top: 26px; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 1fr; }
+      aside { padding: 12px 15px; gap: 11px; position: sticky; top: 0; z-index: 5; }
+      .brand { padding: 0 5px; }
+      .side-note, .nav-label { display: none; }
+      nav { display: flex; overflow-x: auto; gap: 5px; scrollbar-width: none; }
+      .nav-btn { white-space: nowrap; padding: 8px 10px; font-size: 12px; }
+      .nav-icon { width: auto; }
+      .topbar { height: 52px; }
+      .content { padding-top: 25px; }
+    }
+    @media (max-width: 650px) {
+      .grid.two, .grid.three, .hero { grid-template-columns: 1fr; }
+      .hero-side { border-left: 0; border-top: 1px solid #3c4b65; padding: 18px 0 0; display: flex; gap: 25px; }
+      .hero-side .big + small { margin-bottom: 0; }
+      .form-row { grid-template-columns: 1fr 1fr; }
+      .form-row input:first-child { grid-column: 1 / -1; }
+      .form-row button { grid-column: 1 / -1; }
+      .flash-controls .spacer { display: none; }
+      .flash-controls { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div>
+          <div class="brand-name">Studywell</div>
+          <div class="brand-tag">SAT & ACT prep, made clearer</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="nav-label">Workspace</div>
+        <nav aria-label="Main navigation">
+          <button class="nav-btn active" data-page="home"><span class="nav-icon">⌂</span> Overview</button>
+          <button class="nav-btn" data-page="tests"><span class="nav-icon">▤</span> Know the tests</button>
+          <button class="nav-btn" data-page="methods"><span class="nav-icon">✳</span> Study methods</button>
+          <button class="nav-btn" data-page="flashcards"><span class="nav-icon">▣</span> Flashcards</button>
+          <button class="nav-btn" data-page="recall"><span class="nav-icon">⚡</span> Active recall</button>
+          <button class="nav-btn" data-page="planner"><span class="nav-icon">✓</span> Study planner</button>
+        </nav>
+      </div>
+
+      <div class="side-note">
+        <strong>Small steps count.</strong>
+        A short, focused study session is a real session. Build consistency before chasing perfection.
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div class="crumb" id="breadcrumb">Your study space / Overview</div>
+        <div class="top-pill">Made for steady progress</div>
+      </header>
+
+      <div class="content">
+        <!-- OVERVIEW -->
+        <section class="page active" id="page-home">
+          <div class="hero">
+            <div>
+              <div class="eyebrow">Your prep starts here</div>
+              <h1>Make studying feel more manageable.</h1>
+              <p>Explore the tests, try different ways to learn, and make a plan that fits your life. No one-size-fits-all study routine required.</p>
+              <button class="btn" data-go="tests">Explore SAT & ACT</button>
+            </div>
+            <div class="hero-side">
+              <div><div class="big">2 tests</div><small>Compare your options</small></div>
+              <div><div class="big">6 ways</div><small>Practice and review</small></div>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div><h2>Choose where to begin</h2><p>You can explore in any order.</p></div>
+          </div>
+          <div class="grid three">
+            <article class="card quick-card">
+              <div class="card-icon">🧭</div><h3>Understand the tests</h3>
+              <p>Learn what each test is designed to assess and where to find official information.</p>
+              <button class="text-link" data-go="tests">Compare SAT and ACT →</button>
+            </article>
+            <article class="card quick-card">
+              <div class="card-icon">🧠</div><h3>Try a study method</h3>
+              <p>Mix practice questions, recall, spaced review, and explaining ideas in your own words.</p>
+              <button class="text-link" data-go="methods">Browse methods →</button>
+            </article>
+            <article class="card quick-card">
+              <div class="card-icon">🗓️</div><h3>Make a small plan</h3>
+              <p>Choose a task and a realistic time. Your plan stays saved in this browser.</p>
+              <button class="text-link" data-go="planner">Open your planner →</button>
+            </article>
+          </div>
+
+          <div class="section-heading"><div><h2>A helpful study loop</h2><p>Use this cycle for a topic, a skill, or a full practice session.</p></div></div>
+          <div class="grid three">
+            <article class="card"><span class="badge">01 · Learn</span><h3 style="margin-top:12px">Start with one skill</h3><p>Review a short lesson or worked example. Write down what still feels unclear.</p></article>
+            <article class="card"><span class="badge mint">02 · Retrieve</span><h3 style="margin-top:12px">Close your notes</h3><p>Try to recall the idea, solve a question, or explain the steps without looking.</p></article>
+            <article class="card"><span class="badge gold">03 · Reflect</span><h3 style="margin-top:12px">Learn from the attempt</h3><p>Check your work. Record why an error happened and when you’ll revisit it.</p></article>
+          </div>
+        </section>
+
+        <!-- TEST OVERVIEW -->
+        <section class="page" id="page-tests">
+          <div class="eyebrow">Know your options</div>
+          <h1>Two tests, different experiences.</h1>
+          <p class="lead">Both the SAT and ACT are college-admissions tests. Their formats and policies can change, so use official sites for the current details and ask your school counselor which tests are accepted by the colleges you’re considering.</p>
+
+          <div class="grid two" style="margin-top:24px">
+            <article class="card">
+              <span class="badge">SAT</span>
+              <h2 style="margin-top:13px">What to know</h2>
+              <p>The SAT is a standardized college-admissions test with Reading and Writing and Math sections. The current SAT is delivered digitally and uses an adaptive format.</p>
+              <h3>Good starting questions</h3>
+              <ul class="list-clean">
+                <li>Which skills and question types feel familiar?</li>
+                <li>How comfortable are you working on a screen?</li>
+                <li>Which official practice materials are available to you?</li>
+              </ul>
+              <p style="margin-top:16px"><a href="https://satsuite.collegeboard.org/sat" target="_blank" rel="noreferrer">Official SAT information ↗</a></p>
+            </article>
+            <article class="card">
+              <span class="badge mint">ACT</span>
+              <h2 style="margin-top:13px">What to know</h2>
+              <p>The ACT assesses English, Math, and Reading, with Science and Writing options depending on the test and the student’s needs. Check the official ACT site for current formats, registration choices, and policies.</p>
+              <h3>Good starting questions</h3>
+              <ul class="list-clean">
+                <li>Do you like working through questions at a brisk pace?</li>
+                <li>Would a Science section be relevant to your plans?</li>
+                <li>Which test’s practice experience suits you better?</li>
+              </ul>
+              <p style="margin-top:16px"><a href="https://www.act.org/content/act/en/products-and-services/the-act.html" target="_blank" rel="noreferrer">Official ACT information ↗</a></p>
+            </article>
+          </div>
+
+          <div class="section-heading"><div><h2>How to choose what to try</h2><p>Use evidence from your own practice, not assumptions about which test is “easier.”</p></div></div>
+          <div class="grid three">
+            <article class="card"><h3>Try official practice</h3><p>Take a short, untimed sample from each test. Notice the question styles and how you feel using each format.</p></article>
+            <article class="card"><h3>Compare your process</h3><p>Track which skills were challenging, where you ran short on time, and what you found engaging.</p></article>
+            <article class="card"><h3>Check your context</h3><p>Consider accommodations, access to practice, school guidance, deadlines, and college requirements.</p></article>
+          </div>
+          <div class="callout" style="margin-top:16px"><strong>Keep it current:</strong> Before publishing or using test-specific timing, scoring, or registration details, verify them with the official test provider.</div>
+        </section>
+
+        <!-- METHODS -->
+        <section class="page" id="page-methods">
+          <div class="eyebrow">Build your toolkit</div>
+          <h1>More than one way to study.</h1>
+          <p class="lead">Different methods help with different things. Rotate them, keep sessions focused, and spend time reviewing what you missed.</p>
+          <div class="grid three" style="margin-top:24px">
+            <article class="card mode-card"><div class="mode-icon">🧠</div><h3>Active recall</h3><p>Close your notes and retrieve a concept, formula, word meaning, or solution path from memory.</p><div class="mode-tag"><span class="badge">Remember & explain</span></div></article>
+            <article class="card mode-card"><div class="mode-icon">🃏</div><h3>Flashcards</h3><p>Use a prompt on one side and a concise answer on the other. Mix cards and revisit difficult ones later.</p><div class="mode-tag"><button class="btn secondary small" data-go="flashcards">Try vocabulary cards →</button></div></article>
+            <article class="card mode-card"><div class="mode-icon">✍️</div><h3>Practice questions</h3><p>Attempt questions, then study the reasoning—not just the answer. Keep an error log to spot patterns.</p><div class="mode-tag"><span class="badge">Apply skills</span></div></article>
+            <article class="card mode-card"><div class="mode-icon">⏳</div><h3>Spaced review</h3><p>Return to a skill after increasing intervals instead of cramming everything into one session.</p><div class="mode-tag"><span class="badge">Retain over time</span></div></article>
+            <article class="card mode-card"><div class="mode-icon">🔀</div><h3>Mixed practice</h3><p>Once you know the basics, mix related question types so you practice choosing the right approach.</p><div class="mode-tag"><span class="badge">Choose a strategy</span></div></article>
+            <article class="card mode-card"><div class="mode-icon">🗣️</div><h3>Teach it simply</h3><p>Explain a solution aloud as if teaching a friend. Gaps in the explanation show you what to review.</p><div class="mode-tag"><span class="badge">Find gaps</span></div></article>
+          </div>
+          <div class="section-heading"><div><h2>Make a session easier to start</h2><p>A simple routine can reduce the “where do I begin?” feeling.</p></div></div>
+          <div class="card">
+            <ol class="list-clean">
+              <li><strong>Pick one target:</strong> e.g., punctuation, linear equations, or reading evidence.</li>
+              <li><strong>Choose one activity:</strong> a short lesson, a small question set, or a recall round.</li>
+              <li><strong>Check your understanding:</strong> explain the answer and why tempting alternatives are wrong.</li>
+              <li><strong>Schedule a revisit:</strong> add the skill to your planner for another day.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- FLASHCARDS -->
+        <section class="page" id="page-flashcards">
+          <div class="eyebrow">Vocabulary practice</div>
+          <h1>Recall the word, not just the color.</h1>
+          <p class="lead">Try to define each word before revealing the answer. These are general academic vocabulary examples, not a guaranteed test-word list.</p>
+          <div style="max-width:800px;margin:25px auto 0">
+            <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="Flashcard. Activate to reveal the definition.">
+              <div>
+                <div class="term" id="card-term"></div>
+                <div class="definition hidden" id="card-definition"></div>
+                <div class="hint" id="card-hint">Think of a meaning, then select to reveal</div>
+              </div>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="flash-progress"></div></div>
+            <div class="flash-controls">
+              <button class="btn outline small" id="prev-card">← Previous</button>
+              <button class="btn outline small" id="shuffle-cards">Shuffle</button>
+              <div class="counter" id="card-counter" aria-live="polite"></div>
+              <button class="btn secondary small" id="mark-known">I knew it ✓</button>
+              <button class="btn small" id="next-card">Next →</button>
+            </div>
+            <div class="callout" style="margin-top:20px"><strong>Study tip:</strong> Make your own sentence with each word, then revisit the cards you found difficult tomorrow and again later in the week.</div>
+          </div>
+        </section>
+
+        <!-- ACTIVE RECALL -->
+        <section class="page" id="page-recall">
+          <div class="eyebrow">Play to retrieve</div>
+          <h1>Active recall studio.</h1>
+          <p class="lead">Try to answer from memory before revealing the explanation. Keep a note of anything you want to practice again.</p>
+
+          <div class="grid two" style="margin-top:24px">
+            <article class="card game-panel">
+              <span class="badge">Solo · 60-second sprint</span>
+              <h2 style="margin-top:12px">One-minute recall</h2>
+              <p class="muted">Read the prompt, say or write your answer, then reveal a sample explanation.</p>
+              <div class="timer" id="timer">Ready when you are</div>
+              <div class="game-prompt" id="recall-prompt"></div>
+              <div class="answer-box" id="recall-answer"></div>
+              <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+                <button class="btn" id="start-game">Start 60-second round</button>
+                <button class="btn secondary" id="reveal-answer">Reveal explanation</button>
+                <button class="btn outline" id="new-prompt">New prompt</button>
+              </div>
+            </article>
+            <article class="card">
+              <span class="badge mint">With a partner or group</span>
+              <h2 style="margin-top:12px">Group activity picker</h2>
+              <p class="muted">Generate a low-prep activity for a study group, class, or tutoring session.</p>
+              <div class="activity-output" id="activity-output"><p>Choose an activity when your group is ready.</p></div>
+              <button class="btn secondary" id="generate-activity">Pick an activity</button>
+            </article>
+          </div>
+
+          <div class="section-heading"><div><h2>Original practice question</h2><p>Give it a try before checking the answer.</p></div></div>
+          <article class="card">
+            <span class="badge">Math · Linear equations</span>
+            <h3 style="margin-top:13px">Question</h3>
+            <p>If <em>3x + 5 = 20</em>, what is the value of <em>x</em>?</p>
+            <button class="btn secondary small" id="toggle-practice">Show answer and reasoning</button>
+            <div class="answer-box" id="practice-answer">
+              <strong>Answer: 5.</strong> Subtract 5 from both sides to get 3x = 15, then divide both sides by 3. Check: 3(5) + 5 = 20.
+            </div>
+          </article>
+          <div class="section-heading"><div><h2>More group activity ideas</h2><p>Keep it friendly: the goal is explaining and learning, not racing or ranking.</p></div></div>
+          <div class="grid three">
+            <article class="card"><h3>Question coach</h3><p>One student solves a question aloud; a partner asks “why?” at each step, then switch roles.</p></article>
+            <article class="card"><h3>Error detectives</h3><p>Compare two solution attempts—one correct and one with a mistake. Identify the first step where they differ.</p></article>
+            <article class="card"><h3>Concept relay</h3><p>Each person adds one step to an explanation, example, or summary. The group checks the final result together.</p></article>
+          </div>
+        </section>
+
+        <!-- PLANNER -->
+        <section class="page" id="page-planner">
+          <div class="eyebrow">Make it doable</div>
+          <h1>Your study planner.</h1>
+          <p class="lead">Add a task that fits your schedule. Your entries are stored locally in this browser on this device.</p>
+          <div class="card" style="margin-top:24px">
+            <h2>Add a study session</h2>
+            <form class="form-row" id="planner-form">
+              <input id="task-input" type="text" placeholder="What will you work on?" required aria-label="Study task" />
+              <select id="subject-input" aria-label="Subject">
+                <option>SAT Math</option><option>SAT Reading & Writing</option>
+                <option>ACT Math</option><option>ACT English</option>
+                <option>ACT Reading</option><option>ACT Science</option><option>General review</option>
+              </select>
+              <input id="date-input" type="date" aria-label="Study date" />
+              <button class="btn" type="submit">Add task</button>
+            </form>
+            <div class="session-list" id="session-list"></div>
+          </div>
+          <div class="grid two" style="margin-top:16px">
+            <div class="card"><h3>For a 1-month plan</h3><p>Keep the focus narrow: diagnose, practice priority skills, review errors, and leave time for a final check-in.</p></div>
+            <div class="card"><h3>For a 2- or 3-month plan</h3><p>Rotate skills across the week. Mix learning, timed practice, and review rather than repeating only your strongest topics.</p></div>
+            <div class="card"><h3>For a 6-month plan</h3><p>Build foundations gradually, revisit older skills, and add more test-like practice as your date approaches.</p></div>
+            <div class="card"><h3>Keep the plan flexible</h3><p>Adjust it around school, work, rest, and other responsibilities. Missing a session is a cue to reschedule—not a reason to give up.</p></div>
+          </div>
+          <p class="footer-note">Privacy note: this prototype does not send planner data to a server. Clearing browser storage will remove saved sessions.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Simple page navigation
+    const pageNames = {
+      home: "Overview", tests: "Know the tests", methods: "Study methods",
+      flashcards: "Flashcards", recall: "Active recall", planner: "Study planner"
+    };
+
+    function showPage(name) {
+      document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(button => button.classList.toggle("active", button.dataset.page === name));
+      const page = document.getElementById("page-" + name);
+      if (page) page.classList.add("active");
+      document.getElementById("breadcrumb").textContent = "Your study space / " + (pageNames[name] || "Overview");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-page]").forEach(button =>
+      button.addEventListener("click", () => showPage(button.dataset.page))
+    );
+    document.querySelectorAll("[data-go]").forEach(button =>
+      button.addEventListener("click", () => showPage(button.dataset.go))
+    );
+
+    // Flashcards
+    const originalCards = [
+      { term: "Analyze", definition: "To examine something closely by separating it into parts and considering how those parts work together." },
+      { term: "Infer", definition: "To reach a conclusion using evidence and reasoning, even when the conclusion is not stated directly." },
+      { term: "Relevant", definition: "Closely connected to the subject or question being considered." },
+      { term: "Contrast", definition: "To identify meaningful differences between people, ideas, objects, or texts." },
+      { term: "Substantiate", definition: "To support a claim or idea with evidence, examples, or reasoning." },
+      { term: "Ambiguous", definition: "Open to more than one interpretation; not fully clear or specific." },
+      { term: "Convey", definition: "To communicate or express an idea, feeling, or meaning." },
+      { term: "Consistent", definition: "Showing a steady pattern or agreement; not contradicting itself." },
+      { term: "Derive", definition: "To obtain or develop something from a source, process, or set of information." },
+      { term: "Significant", definition: "Important or meaningful in the context being discussed." }
+    ];
+    let cards = [...originalCards];
+    let cardIndex = 0;
+    let knownCards = new Set();
+    let isRevealed = false;
+
+    function renderCard() {
+      const card = cards[cardIndex];
+      document.getElementById("card-term").textContent = card.term;
+      document.getElementById("card-definition").textContent = card.definition;
+      document.getElementById("card-definition").classList.toggle("hidden", !isRevealed);
+      document.getElementById("card-hint").textContent = isRevealed ? "Select again to hide the definition" : "Think of a meaning, then select to reveal";
+      document.getElementById("card-counter").textContent = `${cardIndex + 1} / ${cards.length}`;
+      document.getElementById("flash-progress").style.width = `${((cardIndex + 1) / cards.length) * 100}%`;
+      document.getElementById("mark-known").textContent = knownCards.has(card.term) ? "Known ✓" : "I knew it ✓";
+    }
+    function flipCard() { isRevealed = !isRevealed; renderCard(); }
+    document.getElementById("flashcard").addEventListener("click", flipCard);
+    document.getElementById("flashcard").addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); flipCard(); }
+    });
+    document.getElementById("prev-card").addEventListener("click", () => {
+      cardIndex = (cardIndex - 1 + cards.length) % cards.length; isRevealed = false; renderCard();
+    });
+    document.getElementById("next-card").addEventListener("click", () => {
+      cardIndex = (cardIndex + 1) % cards.length; isRevealed = false; renderCard();
+    });
+    document.getElementById("mark-known").addEventListener("click", () => {
+      knownCards.add(cards[cardIndex].term);
+      cardIndex = (cardIndex + 1) % cards.length; isRevealed = false; renderCard();
+    });
+    document.getElementById("shuffle-cards").addEventListener("click", () => {
+      cards = [...cards].sort(() => Math.random() - 0.5);
+      cardIndex = 0; isRevealed = false; renderCard();
+    });
+    renderCard();
+
+    // Active recall prompts
+    const prompts = [
+      { q: "What does it mean to support an answer with evidence?", a: "A strong response connects a claim to specific information—such as a detail from a passage, a calculation, or a stated condition—and explains how that evidence supports the conclusion." },
+      { q: "When solving a linear equation, why do you perform the same operation on both sides?", a: "Doing the same operation to both sides preserves equality. It keeps the equation balanced while isolating the unknown." },
+      { q: "What is one useful thing to record after missing a practice question?", a: "Record the skill involved, the reason for the error, and the reasoning that leads to the correct answer. Then schedule a later attempt to see whether the learning stuck." },
+      { q: "How can you tell the difference between a guess and an evidence-based inference?", a: "An inference follows from clues or evidence in the information. A guess may be possible, but it is not sufficiently supported by those clues." },
+      { q: "Why might mixed practice help after you have learned the basic steps?", a: "It helps you practice identifying which concept or strategy applies, rather than relying on a predictable sequence of similar questions." }
+    ];
+    let promptIndex = Math.floor(Math.random() * prompts.length);
+    let timerInterval = null;
+    function renderPrompt() {
+      document.getElementById("recall-prompt").textContent = prompts[promptIndex].q;
+      document.getElementById("recall-answer").textContent = prompts[promptIndex].a;
+      document.getElementById("recall-answer").classList.remove("visible");
+    }
+    renderPrompt();
+    document.getElementById("new-prompt").addEventListener("click", () => {
+      promptIndex = (promptIndex + 1) % prompts.length;
+      renderPrompt();
+      document.getElementById("timer").textContent = "New prompt ready";
+    });
+    document.getElementById("reveal-answer").addEventListener("click", () =>
+      document.getElementById("recall-answer").classList.toggle("visible")
+    );
+    document.getElementById("start-game").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      let seconds = 60;
+      const timer = document.getElementById("timer");
+      timer.textContent = `Time remaining: ${seconds}s`;
+      document.getElementById("recall-answer").classList.remove("visible");
+      timerInterval = setInterval(() => {
+        seconds--;
+        timer.textContent = seconds > 0 ? `Time remaining: ${seconds}s` : "Round complete — review your answer!";
+        if (seconds <= 0) clearInterval(timerInterval);
+      }, 1000);
+    });
+
+    const activities = [
+      "Question coach: One person solves a question aloud. Their partner asks what each step is doing, then they switch roles.",
+      "Error detectives: Each person writes a plausible wrong first step. Swap papers and identify the misconception behind it.",
+      "Teach-back circle: Pick a concept. Each person explains it in one minute, then the group adds a useful example or clarification.",
+      "Pass-the-problem: Work through a question together, with each person contributing one step and explaining why it is valid.",
+      "Evidence hunt: Read a short passage and have each person find a different detail that supports or challenges a claim.",
+      "Flashcard challenge: Take turns making a question from a card's answer. The group checks whether the prompt has one clear answer."
+    ];
+    document.getElementById("generate-activity").addEventListener("click", () => {
+      const choice = activities[Math.floor(Math.random() * activities.length)];
+      document.getElementById("activity-output").innerHTML = `<p>${choice}</p>`;
+    });
+
+    document.getElementById("toggle-practice").addEventListener("click", event => {
+      const answer = document.getElementById("practice-answer");
+      answer.classList.toggle("visible");
+      event.currentTarget.textContent = answer.classList.contains("visible")
+        ? "Hide answer and reasoning" : "Show answer and reasoning";
+    });
+
+    // Browser-local study planner
+    const storageKey = "studywell-planner-v1";
+    let sessions = [];
+    try { sessions = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch { sessions = []; }
+
+    function saveSessions() {
+      localStorage.setItem(storageKey, JSON.stringify(sessions));
+      renderSessions();
+    }
+    function renderSessions() {
+      const list = document.getElementById("session-list");
+      if (!sessions.length) {
+        list.innerHTML = '<div class="empty">No sessions yet. Add one small task to get started.</div>';
+        return;
+      }
+      list.innerHTML = "";
+      sessions
+        .slice()
+        .sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"))
+        .forEach(session => {
+          const row = document.createElement("div");
+          row.className = "session" + (session.done ? " done" : "");
+
+          const details = document.createElement("div");
+          const title = document.createElement("strong");
+          title.className = "session-title";
+          title.textContent = session.task;
+          const meta = document.createElement("small");
+          meta.textContent = `${session.subject}${session.date ? " · " + session.date : ""}`;
+          details.append(title, meta);
+
+          const actions = document.createElement("div");
+          actions.style.display = "flex";
+          actions.style.gap = "6px";
+
+          const doneButton = document.createElement("button");
+          doneButton.className = "btn secondary small";
+          doneButton.textContent = session.done ? "Undo" : "Done";
+          doneButton.setAttribute("aria-label", (session.done ? "Undo " : "Complete ") + session.task);
+          doneButton.addEventListener("click", () => {
+            session.done = !session.done;
+            saveSessions();
+          });
+
+          const deleteButton = document.createElement("button");
+          deleteButton.className = "btn outline small";
+          deleteButton.textContent = "Remove";
+          deleteButton.setAttribute("aria-label", "Remove " + session.task);
+          deleteButton.addEventListener("click", () => {
+            sessions = sessions.filter(item => item.id !== session.id);
+            saveSessions();
+          });
+
+          actions.append(doneButton, deleteButton);
+          row.append(details, actions);
+          list.appendChild(row);
+        });
+    }
+
+    document.getElementById("planner-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const taskInput = document.getElementById("task-input");
+      const task = taskInput.value.trim();
+      if (!task) return;
+      sessions.push({
+        id: Date.now().toString(),
+        task,
+        subject: document.getElementById("subject-input").value,
+        date: document.getElementById("date-input").value,
+        done: false
+      });
+      taskInput.value = "";
+      saveSessions();
+    });
+    renderSessions();
+  </script>
+</body>
+</html>
